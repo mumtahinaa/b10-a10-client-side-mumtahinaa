@@ -2,20 +2,21 @@ import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Utility/AuthProvider";
 import { Rating } from "react-simple-star-rating";
 import Swal from "sweetalert2";
+import { fetchData } from "../Utility/api";
 
 const Favorites = () => {
   const { user } = useContext(AuthContext);
-  
+
   const [favoriteMovies, setFavoriteMovies] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(
-      `https://b10-a10-server-side-mumtahinaa.vercel.app/favorite/${user?.email}`
-    )
-      .then((res) => res.json())
-      .then((data) => {
-        setFavoriteMovies(data);
-      });
+    if (!user?.email) return;
+
+    fetchData(`/favorite/${user.email}`)
+      .then((data) => setFavoriteMovies(data))
+      .catch((err) => console.error(err))
+      .finally(() => setLoading(false));
   }, [user]);
 
   const handleDeleteFavorite = (_id) => {
@@ -30,13 +31,9 @@ const Favorites = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(
-          `https://b10-a10-server-side-mumtahinaa.vercel.app/favorite/${_id}`,
-          {
-            method: "DELETE",
-          }
-        )
-          .then((res) => res.json())
+        fetchData(`/favorite/${_id}`, {
+          method: "DELETE",
+        })
           .then((data) => {
             if (data.deletedCount) {
               Swal.fire("Deleted!", "Movie removed from favorites!", "success");
@@ -46,6 +43,13 @@ const Favorites = () => {
               );
               setFavoriteMovies(remaining);
             }
+          })
+          .catch(() => {
+            Swal.fire(
+              "Error",
+              "Failed to delete favorite. Please try again.",
+              "error"
+            );
           });
       }
     });
@@ -58,7 +62,11 @@ const Favorites = () => {
           Your Favorite Movies
         </h2>
 
-        {favoriteMovies.length === 0 ? (
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <span className="loading loading-spinner loading-lg text-[#9B5DE5]"></span>
+          </div>
+        ) : favoriteMovies.length === 0 ? (
           <p className="text-center text-gray-400 text-2xl">
             No favorite movies added yet.
           </p>

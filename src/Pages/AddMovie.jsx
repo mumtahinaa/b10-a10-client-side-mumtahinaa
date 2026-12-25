@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { Rating } from "react-simple-star-rating";
 import { AuthContext } from "../Utility/AuthProvider";
 import Swal from "sweetalert2";
+import { fetchData } from "../Utility/api";
 
 const AddMovie = () => {
   const { user } = useContext(AuthContext);
@@ -33,14 +34,13 @@ const AddMovie = () => {
     const movieData = { ...data, rating, userEmail: user?.email };
    
 
-    fetch("https://b10-a10-server-side-mumtahinaa.vercel.app/movies", {
+    fetchData("/movies", {
       method: "POST",
       headers: {
         "content-type": "application/json",
       },
       body: JSON.stringify(movieData),
     })
-      .then((res) => res.json())
       .then((data) => {
         
         if (data.insertedId) {
@@ -54,6 +54,9 @@ const AddMovie = () => {
           setRating(0);
           setValue("rating", 0); // Explicitly reset rating in form
         }
+      })
+      .catch(() => {
+        Swal.fire("Error", "Failed to add movie. Please try again.", "error");
       });
   };
 

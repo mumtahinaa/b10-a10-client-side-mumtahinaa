@@ -5,29 +5,39 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import 'swiper/css/effect-fade';
 import "./banner2.css";
 
 // import required modules
-import { Autoplay, Pagination, Navigation,EffectFade } from 'swiper/modules';
+import { Autoplay, Pagination, Navigation, EffectFade } from 'swiper/modules';
 import { useEffect, useState } from 'react';
+import { fetchData } from '../../Utility/api';
 
 
 const Banner2 = () => {
-    const[movies,setMovies]= useState([]);
+    const [movies, setMovies] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-   useEffect(()=>{
-    fetch('https://b10-a10-server-side-mumtahinaa.vercel.app/banner')
-    .then(res=>res.json())
-    .then(data=>
-       {
-        
-        setMovies(data) 
-       })
-   },[]);
+    useEffect(() => {
+      fetchData('/banner')
+        .then((data) => setMovies(data))
+        .catch((err) => console.error(err))
+        .finally(() => setLoading(false));
+    }, []);
+
+    if (loading) {
+      return (
+        <div className='w-full h-[500px] bg-black flex items-center justify-center'>
+          <span className="loading loading-spinner loading-lg text-[#9B5DE5]"></span>
+        </div>
+      );
+    }
 
     return (
         <div className='w-full h-[500px] bg-black'>
+          {movies.length > 0 && (
            <Swiper
+key={movies.length}
 spaceBetween={30}
 centeredSlides={true}
 autoplay={{
@@ -42,11 +52,11 @@ loop={movies.length > 1}
 slidesPerView={1} 
   slidesPerGroup={1}
 effect='fade'
-modules={[Autoplay, Pagination, Navigation]}
+modules={[Autoplay, Pagination, Navigation, EffectFade]}
 className="mySwiper"
 >
-{movies.map((movie) => (
-          <SwiperSlide key={movie.id} className="relative w-full h-full">
+{movies.map((movie, index) => (
+          <SwiperSlide key={movie._id || movie.id || index} className="relative w-full h-full">
             <img
               src={movie.image}
               className="w-full h-full object-cover opacity-70"
@@ -67,7 +77,8 @@ className="mySwiper"
             </div>
           </SwiperSlide>
         ))}
-</Swiper> 
+</Swiper>
+          )}
         </div>
     );
 };

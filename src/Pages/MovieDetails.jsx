@@ -1,8 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
-import { useLoaderData, useNavigate, useParams } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import { Rating } from "react-simple-star-rating";
 import Swal from "sweetalert2";
 import { AuthContext } from "../Utility/AuthProvider";
+import { fetchData } from "../Utility/api";
 
 const MovieDetails = () => {
   const { user } = useContext(AuthContext);
@@ -15,12 +16,12 @@ const MovieDetails = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("https://b10-a10-server-side-mumtahinaa.vercel.app/movies")
-      .then((res) => res.json())
+    fetchData("/movies")
       .then((data) => {
         const filteredMovies = data.filter((m) => m._id !== movie._id);
         setSuggestedMovies(filteredMovies.slice(0, 5));
-      });
+      })
+      .catch((err) => console.error(err));
   }, [movie]);
 
   const handleDelete = (_id) => {
@@ -35,13 +36,9 @@ const MovieDetails = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(
-          `https://b10-a10-server-side-mumtahinaa.vercel.app/movies/${_id}`,
-          {
-            method: "DELETE",
-          }
-        )
-          .then((res) => res.json())
+        fetchData(`/movies/${_id}`, {
+          method: "DELETE",
+        })
           .then((data) => {
             
             if (data.deletedCount) {
@@ -52,6 +49,9 @@ const MovieDetails = () => {
               });
               navigate("/movies");
             }
+          })
+          .catch(() => {
+            Swal.fire("Error", "Failed to delete movie. Please try again.", "error");
           });
       }
     });
@@ -70,19 +70,21 @@ const MovieDetails = () => {
 
  
 
-    fetch("https://b10-a10-server-side-mumtahinaa.vercel.app/favorite", {
+    fetchData("/favorite", {
       method: "POST",
       headers: {
         "content-type": "application/json",
       },
       body: JSON.stringify(favoriteData),
     })
-      .then((res) => res.json())
       .then((result) => {
         if (result.insertedId) {
           Swal.fire("Added!", "Movie added to favorites!", "success");
           
         }
+      })
+      .catch(() => {
+        Swal.fire("Error", "Failed to add to favorites. Please try again.", "error");
       });
   };
 

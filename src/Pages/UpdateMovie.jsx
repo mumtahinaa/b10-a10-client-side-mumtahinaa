@@ -4,6 +4,7 @@ import { useLoaderData, useNavigate } from "react-router-dom";
 import { Rating } from "react-simple-star-rating";
 import { AuthContext } from "../Utility/AuthProvider";
 import Swal from "sweetalert2";
+import { fetchData } from "../Utility/api";
 
 const UpdateMovie = () => {
   const { user } = useContext(AuthContext);
@@ -36,14 +37,13 @@ const UpdateMovie = () => {
 
     const updatedMovie = { ...data, rating, userEmail: user?.email };
 
-    fetch(`https://b10-a10-server-side-mumtahinaa.vercel.app/movies/${_id}`, {
+    fetchData(`/movies/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",
       },
       body: JSON.stringify(updatedMovie),
     })
-      .then((res) => res.json())
       .then((data) => {
        
         if (data.modifiedCount) {
@@ -57,6 +57,9 @@ const UpdateMovie = () => {
           setRating(0);
           setValue("rating", 0); // Explicitly reset rating in form
         }
+      })
+      .catch(() => {
+        Swal.fire("Error", "Failed to update movie. Please try again.", "error");
       });
   };
 

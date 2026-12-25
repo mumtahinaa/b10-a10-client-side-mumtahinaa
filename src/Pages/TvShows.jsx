@@ -4,7 +4,8 @@ import { useLoaderData, useNavigate } from 'react-router-dom';
 const TvShows = () => {
     const navigate = useNavigate();
 
-    const tvShows = useLoaderData()
+    const loadedShows = useLoaderData();
+    const tvShows = Array.isArray(loadedShows) ? loadedShows : [];
     return (
      <div className='bg-black'>
            <div className="bg-black mx-auto min-h-screen w-11/12 py-4 xl:px-6">
@@ -14,7 +15,7 @@ const TvShows = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:gap-6 lg:gap-3 md:gap-6 gap-6 ">
         {tvShows.map((show) => (
           <div
-            key={show.id}
+            key={show._id || show.id}
             className="bg-[#1A1A1A] p-3 rounded-md shadow-lg border border-[#9B5DE5] flex items-center gap-4 transform transition duration-300 hover:scale-105"
           >
             <img

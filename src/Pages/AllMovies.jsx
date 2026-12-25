@@ -1,22 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
+import { fetchData } from "../Utility/api";
 
 const AllMovies = () => {
   const navigate = useNavigate();
   const movies = useLoaderData();
   const [search, setSearch] = useState("");
-  
   const [allMovies, setAllMovies] = useState(movies);
+
   useEffect(() => {
-    fetch(
-      `https://b10-a10-server-side-mumtahinaa.vercel.app/movies?searchParams=${search}`
-    )
-      .then((res) => res.json())
-      .then((data) => {
-        
-        setAllMovies(data);
-      });
-  }, [search]);
+    if (search === "") {
+      setAllMovies(movies);
+      return;
+    }
+
+    fetchData(`/movies?searchParams=${search}`)
+      .then((data) => setAllMovies(data))
+      .catch((err) => console.error(err));
+  }, [search, movies]);
 
   return (
     <div className=" bg-black mx-auto">

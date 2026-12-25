@@ -12,6 +12,7 @@ import TvShows from "../Pages/TvShows";
 import TvDetail from "../Pages/TvDetail";
 import ErrorPage from "../components/ErrorPage";
 import PrivateRoute from "./PrivateRoute";
+import { fetchData } from "../Utility/api";
 
 const router = createBrowserRouter([
   {
@@ -26,8 +27,7 @@ const router = createBrowserRouter([
       {
         path: "/movies",
         element: <AllMovies></AllMovies>,
-        loader: () =>
-          fetch("https://b10-a10-server-side-mumtahinaa.vercel.app/movies"),
+        loader: () => fetchData("/movies"),
       },
       {
         path: "/add-movie",
@@ -48,8 +48,7 @@ const router = createBrowserRouter([
       {
         path: "/tv-shows",
         element: <TvShows></TvShows>,
-        loader: () =>
-          fetch("https://b10-a10-server-side-mumtahinaa.vercel.app/tv-shows"),
+        loader: () => fetchData("/tv-shows"),
       },
       {
         path: "/movie-details/:id",
@@ -58,18 +57,12 @@ const router = createBrowserRouter([
             <MovieDetails></MovieDetails>
           </PrivateRoute>
         ),
-        loader: ({ params }) =>
-          fetch(
-            `https://b10-a10-server-side-mumtahinaa.vercel.app/movies/${params.id}`
-          ),
+        loader: ({ params }) => fetchData(`/movies/${params.id}`),
       },
       {
         path: "/update-movie/:id",
         element: <UpdateMovie></UpdateMovie>,
-        loader: ({ params }) =>
-          fetch(
-            `https://b10-a10-server-side-mumtahinaa.vercel.app/movies/${params.id}`
-          ),
+        loader: ({ params }) => fetchData(`/movies/${params.id}`),
       },
       {
         path: "/tvshow-details/:id",
@@ -78,10 +71,7 @@ const router = createBrowserRouter([
             <TvDetail></TvDetail>
           </PrivateRoute>
         ),
-        loader: ({ params }) =>
-          fetch(
-            `https://b10-a10-server-side-mumtahinaa.vercel.app/tv-shows/${params.id}`
-          ),
+        loader: ({ params }) => fetchData(`/tv-shows/${params.id}`),
       },
       {
         path: "/login",
