@@ -2,23 +2,35 @@ import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLoaderData, useNavigate } from "react-router-dom";
 import { Rating } from "react-simple-star-rating";
-import { AuthContext } from "../Utility/AuthProvider";
 import Swal from "sweetalert2";
+import { AuthContext } from "../Utility/AuthProvider";
 import { fetchData } from "../Utility/api";
+
+const GENRES = ["Comedy", "Sci-fi", "Drama", "Horror", "Action", "Animation", "Romance"];
+const YEARS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020"];
 
 const UpdateMovie = () => {
   const { user } = useContext(AuthContext);
   const movie = useLoaderData();
-  const { _id } = movie;
   const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
     setValue,
-    reset,
     formState: { errors },
-  } = useForm();
-  const [rating, setRating] = useState(0);
+  } = useForm({
+    defaultValues: {
+      poster: movie?.poster || "",
+      title: movie?.title || "",
+      genre: movie?.genre || "",
+      duration: movie?.duration || "",
+      releaseYear: movie?.releaseYear || "",
+      summary: movie?.summary || "",
+    },
+  });
+
+  const [rating, setRating] = useState(Number(movie?.rating) || 0);
 
   const handleRating = (rate) => {
     setRating(rate);
@@ -31,31 +43,31 @@ const UpdateMovie = () => {
         icon: "error",
         title: "Oops...",
         text: "Please select a rating!",
+        background: "#14141A",
+        color: "#ffffff",
+        confirmButtonColor: "#9B5DE5",
       });
       return;
     }
 
     const updatedMovie = { ...data, rating, userEmail: user?.email };
 
-    fetchData(`/movies/${_id}`, {
+    fetchData(`/movies/${movie._id}`, {
       method: "PUT",
-      headers: {
-        "content-type": "application/json",
-      },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify(updatedMovie),
     })
-      .then((data) => {
-       
-        if (data.modifiedCount) {
+      .then((res) => {
+        if (res.modifiedCount) {
           Swal.fire({
-            title: "Success!",
-            text: "Movie updated successfully",
+            title: "Updated!",
+            text: "Movie updated successfully.",
             icon: "success",
-            confirmButtonText: "Ok",
+            background: "#14141A",
+            color: "#ffffff",
+            confirmButtonColor: "#9B5DE5",
           });
-          reset();
-          setRating(0);
-          setValue("rating", 0); // Explicitly reset rating in form
+          navigate(`/movie-details/${movie._id}`);
         }
       })
       .catch(() => {
@@ -63,142 +75,126 @@ const UpdateMovie = () => {
       });
   };
 
+  const inputClass =
+    "input input-bordered w-full bg-black/60 text-white border-[#9B5DE5]/50 focus:border-[#00A8E8] placeholder-gray-500";
+
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen bg-[#000000] p-6">
-      <div className="w-full max-w-lg p-8 bg-opacity-90 bg-[#1E1E1E] rounded-lg shadow-xl backdrop-blur-md">
-        <h2 className="text-4xl font-bold text-center text-[#9B5DE5] mb-2">
-          Update Movie
-        </h2>
-        <p className="text-center text-gray-400 mb-6">
-          🎥 Modify movie details below.
-        </p>
+    <div className="min-h-screen bg-black py-12 px-6 flex items-center justify-center">
+      <div className="w-full max-w-2xl bg-[#14141A] border border-[#9B5DE5]/30 rounded-2xl p-6 sm:p-10 shadow-2xl">
+        <div className="text-center mb-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#00A8E8]">
+            Edit Details
+          </p>
+          <h1 className="text-4xl font-bebas tracking-wide text-[#9B5DE5] mt-1">
+            Update Movie
+          </h1>
+          <p className="text-sm text-gray-400 mt-1">
+            Modify the movie information below and save your changes.
+          </p>
+        </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* Movie Poster URL */}
-          <div>
-            <label className="text-white block mb-1">Movie Poster URL</label>
-            <input
-              type="text"
-              className="input input-bordered w-full bg-transparent text-white border-[#9B5DE5] focus:border-[#00A8E8] placeholder-gray-400"
-              {...register("poster", {
-                required: "Movie poster URL is required",
-              })}
-            />
-            {errors.poster && (
-              <p className="text-red-500 text-sm">{errors.poster.message}</p>
-            )}
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Movie Title */}
+            <div>
+              <label className="text-sm font-medium text-gray-200 block mb-1.5">
+                Movie Title
+              </label>
+              <input
+                type="text"
+                className={inputClass}
+                {...register("title", { required: "Movie title is required" })}
+              />
+              {errors.title && (
+                <p className="text-red-400 text-xs mt-1">{errors.title.message}</p>
+              )}
+            </div>
+
+            {/* Movie Poster URL */}
+            <div>
+              <label className="text-sm font-medium text-gray-200 block mb-1.5">
+                Movie Poster URL
+              </label>
+              <input
+                type="url"
+                className={inputClass}
+                {...register("poster", { required: "Movie poster URL is required" })}
+              />
+              {errors.poster && (
+                <p className="text-red-400 text-xs mt-1">{errors.poster.message}</p>
+              )}
+            </div>
           </div>
 
-          {/* Movie Title */}
-          <div>
-            <label className="text-white block mb-1">Movie Title</label>
-            <input
-              type="text"
-              className="input input-bordered w-full bg-transparent text-white border-[#9B5DE5] focus:border-[#00A8E8] placeholder-gray-400"
-              {...register("title", { required: "Movie title is required" })}
-            />
-            {errors.title && (
-              <p className="text-red-500 text-sm">{errors.title.message}</p>
-            )}
-          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* Genre */}
+            <div>
+              <label className="text-sm font-medium text-gray-200 block mb-1.5">
+                Genre
+              </label>
+              <select
+                className="select select-bordered w-full bg-black/60 text-white border-[#9B5DE5]/50 focus:border-[#00A8E8]"
+                {...register("genre", { required: "Select a genre" })}
+              >
+                <option value="">Select Genre</option>
+                {GENRES.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+              {errors.genre && (
+                <p className="text-red-400 text-xs mt-1">{errors.genre.message}</p>
+              )}
+            </div>
 
-          {/* Genre */}
-          <div>
-            <label className="text-white block mb-1">Genre</label>
-            <select
-              className="select select-bordered w-full text-white border-[#9B5DE5] focus:border-[#00A8E8]"
-              {...register("genre", { required: "Select a genre" })}
-            >
-              <option className="text-black" value="">
-                Select Genre
-              </option>
-              <option className="text-black" value="Comedy">
-                Comedy
-              </option>
-              <option className="text-black" value="Sci-fi">
-                Sci-fi
-              </option>
-              <option className="text-black" value="Drama">
-                Drama
-              </option>
-              <option className="text-black" value="Horror">
-                Horror
-              </option>
-              <option className="text-black" value="Action">
-                Action
-              </option>
-              <option className="text-black" value="Animation">
-                Animation
-              </option>
-              <option className="text-black" value="Romance">
-                Romance
-              </option>
-            </select>
-            {errors.genre && (
-              <p className="text-red-500 text-sm">{errors.genre.message}</p>
-            )}
-          </div>
+            {/* Duration */}
+            <div>
+              <label className="text-sm font-medium text-gray-200 block mb-1.5">
+                Duration (min)
+              </label>
+              <input
+                type="number"
+                className={inputClass}
+                {...register("duration", { required: "Duration is required" })}
+              />
+              {errors.duration && (
+                <p className="text-red-400 text-xs mt-1">{errors.duration.message}</p>
+              )}
+            </div>
 
-          {/* Duration */}
-          <div>
-            <label className="text-white block mb-1">Duration (Minutes)</label>
-            <input
-              type="number"
-              className="input input-bordered w-full bg-transparent text-white border-[#9B5DE5] focus:border-[#00A8E8] placeholder-gray-400"
-              {...register("duration", { required: "Duration is required" })}
-            />
-            {errors.duration && (
-              <p className="text-red-500 text-sm">{errors.duration.message}</p>
-            )}
-          </div>
-
-          {/* Release Year */}
-          <div>
-            <label className="text-white block mb-1">Release Year</label>
-            <select
-              className="select select-bordered w-full bg-transparent text-white border-[#9B5DE5] focus:border-[#00A8E8]"
-              {...register("releaseYear", {
-                required: "Select a release year",
-              })}
-            >
-              <option className="text-black" value="">
-                Select Year
-              </option>
-              <option className="text-black" value="2025">
-                2025
-              </option>
-              <option className="text-black" value="2024">
-                2024
-              </option>
-              <option className="text-black" value="2023">
-                2023
-              </option>
-              <option className="text-black" value="2022">
-                2022
-              </option>
-              <option className="text-black" value="2021">
-                2021
-              </option>
-              <option className="text-black" value="2020">
-                2020
-              </option>
-            </select>
-            {errors.releaseYear && (
-              <p className="text-red-500 text-sm">
-                {errors.releaseYear.message}
-              </p>
-            )}
+            {/* Release Year */}
+            <div>
+              <label className="text-sm font-medium text-gray-200 block mb-1.5">
+                Release Year
+              </label>
+              <select
+                className="select select-bordered w-full bg-black/60 text-white border-[#9B5DE5]/50 focus:border-[#00A8E8]"
+                {...register("releaseYear", { required: "Select a release year" })}
+              >
+                <option value="">Select Year</option>
+                {YEARS.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+              {errors.releaseYear && (
+                <p className="text-red-400 text-xs mt-1">{errors.releaseYear.message}</p>
+              )}
+            </div>
           </div>
 
           {/* Rating */}
           <div>
-            <label className="text-white">Your Rating:</label>
-            <div className="flex items-center space-x-2 rating-container">
+            <label className="text-sm font-medium text-gray-200 block mb-1.5">
+              Your Rating
+            </label>
+            <div className="flex items-center space-x-2 rating-container bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 w-fit">
               <Rating
                 allowFraction
                 onClick={handleRating}
                 initialValue={rating}
-                ratingValue={rating}
                 showTooltip
               />
             </div>
@@ -206,19 +202,24 @@ const UpdateMovie = () => {
 
           {/* Summary */}
           <div>
-            <label className="text-white block mb-1">Summary</label>
+            <label className="text-sm font-medium text-gray-200 block mb-1.5">
+              Summary
+            </label>
             <textarea
-              className="textarea textarea-bordered w-full bg-transparent text-white border-[#9B5DE5] focus:border-[#00A8E8] placeholder-gray-400"
+              rows={4}
+              className="textarea textarea-bordered w-full bg-black/60 text-white border-[#9B5DE5]/50 focus:border-[#00A8E8]"
               {...register("summary", { required: "Summary is required" })}
-            ></textarea>
+            />
             {errors.summary && (
-              <p className="text-red-500 text-sm">{errors.summary.message}</p>
+              <p className="text-red-400 text-xs mt-1">{errors.summary.message}</p>
             )}
           </div>
 
-          {/* Update Button */}
-          <button className="w-full py-2 rounded-lg bg-[#9B5DE5] text-white font-semibold text-lg hover:bg-[#00A8E8] transition duration-300 transform hover:scale-105">
-            Update Movie
+          <button
+            type="submit"
+            className="w-full py-3 rounded-xl bg-[#9B5DE5] hover:bg-[#00A8E8] text-white font-semibold text-base shadow-lg shadow-[#9B5DE5]/25 transition-colors duration-200"
+          >
+            Save Changes
           </button>
         </form>
       </div>

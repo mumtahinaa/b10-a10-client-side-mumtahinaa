@@ -1,47 +1,82 @@
-import React from 'react';
-import { useLoaderData } from 'react-router-dom';
+import React from "react";
+import { useLoaderData, Link } from "react-router-dom";
+import { FaStar, FaTv, FaCalendarAlt, FaArrowLeft } from "react-icons/fa";
 
 const TvDetail = () => {
+  const show = useLoaderData();
 
-    const show = useLoaderData();
-    return (
-        <div className="bg-black min-h-screen flex justify-center items-center px-6 py-10">
-        <div className=" shadow-lg rounded-lg max-w-5xl w-full flex flex-col lg:flex-row p-6 gap-6">
-          
-          {/* Left - Show Image */}
-          <div className="w-full lg:w-2/5">
+  return (
+    <div className="bg-black min-h-screen py-12 px-6">
+      <div className="max-w-5xl mx-auto">
+        <Link
+          to="/tv-shows"
+          className="inline-flex items-center gap-2 text-sm text-[#00A8E8] hover:text-[#9B5DE5] mb-6 transition-colors"
+        >
+          <FaArrowLeft /> Back to TV Shows
+        </Link>
+
+        <div className="bg-[#14141A] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row gap-8 shadow-xl">
+          {/* Show Image */}
+          <div className="w-full lg:w-2/5 shrink-0">
             <img
               src={show.image}
               alt={show.name}
-              className="w-full h-[500px] object-fit rounded-lg shadow-lg"
+              className="w-full h-[420px] object-cover rounded-xl shadow-lg"
             />
           </div>
-  
-          {/* Right - Show Details */}
+
+          {/* Show Details */}
           <div className="w-full lg:w-3/5 text-white flex flex-col justify-center">
-            <h2 className="text-4xl text-[#9B5DE5] font-bold">{show.name}</h2>
-            <p className="text-gray-300 text-lg mt-2">{show.genre}</p>
-            <p className="text-gray-400 mt-2"> Release Date: {show.releaseDate}</p>
-            <p className="text-gray-400"> Rating: {show.rating}</p>
-            <p className="text-gray-400"> Season {show.season} | {show.episodes} Episodes</p>
-  
-            <div className="mt-4">
-              <p className="text-white font-semibold"> Actors:</p>
-              <p className="text-gray-300">{show.actors.join(", ")}</p>
+            <span className="inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold bg-[#9B5DE5]/20 text-[#00A8E8] border border-[#9B5DE5]/30">
+              {show.genre}
+            </span>
+
+            <h1 className="text-4xl md:text-5xl font-bebas tracking-wide text-[#9B5DE5] mt-3">
+              {show.name}
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-300 mt-3">
+              <span className="inline-flex items-center gap-1.5">
+                <FaStar className="text-yellow-400" /> {show.rating}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FaCalendarAlt className="text-[#00A8E8]" /> {show.releaseDate || show.releaseYear}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FaTv className="text-[#9B5DE5]" /> Season {show.season} • {show.episodes} Episodes
+              </span>
             </div>
-  
-            <div className="mt-4">
-              <p className="text-white font-semibold">Directors:</p>
-              <p className="text-gray-300">{show.directors.join(", ")}</p>
-            </div>
-  
-            <p className="text-gray-300 mt-4">{show.description}</p>
-  
-           
+
+            <p className="text-gray-300 mt-5 text-sm sm:text-base leading-relaxed">
+              {show.description}
+            </p>
+
+            {Array.isArray(show.actors) && show.actors.length > 0 && (
+              <div className="mt-5 pt-4 border-t border-white/10">
+                <p className="text-xs uppercase tracking-wider text-[#00A8E8] font-semibold">
+                  Cast
+                </p>
+                <p className="text-sm text-gray-300 mt-1">
+                  {show.actors.join(", ")}
+                </p>
+              </div>
+            )}
+
+            {Array.isArray(show.directors) && show.directors.length > 0 && (
+              <div className="mt-4">
+                <p className="text-xs uppercase tracking-wider text-[#00A8E8] font-semibold">
+                  Directors
+                </p>
+                <p className="text-sm text-gray-300 mt-1">
+                  {show.directors.join(", ")}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
-    );
+    </div>
+  );
 };
 
 export default TvDetail;
