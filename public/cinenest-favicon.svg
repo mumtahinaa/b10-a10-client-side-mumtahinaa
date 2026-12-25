@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cn-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B5DE5" />
+      <stop offset="100%" stop-color="#00A8E8" />
+    </linearGradient>
+  </defs>
+  <!-- Dark cinema background -->
+  <rect width="64" height="64" rx="14" fill="#0B0B10" />
+  <!-- Clapperboard top slate -->
+  <path d="M10 22 L54 22 L54 14 C54 11.8 52.2 10 50 10 L14 10 C11.8 10 10 11.8 10 14 Z" fill="url(#cn-grad)" />
+  <!-- Clapperboard diagonal stripes -->
+  <polygon points="18,10 24,10 19,22 13,22" fill="#0B0B10" />
+  <polygon points="31,10 37,10 32,22 26,22" fill="#0B0B10" />
+  <polygon points="44,10 50,10 45,22 39,22" fill="#0B0B10" />
+  <!-- Clapperboard body -->
+  <rect x="10" y="24" width="44" height="30" rx="5" fill="#14141A" stroke="url(#cn-grad)" stroke-width="2.5" />
+  <!-- Play button inside clapperboard -->
+  <polygon points="27,31 27,47 41,39" fill="#00A8E8" />
+</svg>
