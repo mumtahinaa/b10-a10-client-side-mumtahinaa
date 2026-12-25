@@ -87,8 +87,7 @@ src/
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url>
-   cd b10-a10-client-side-mumtahinaa
+   git clone <repository-url> cd b10-a10-client-side-mumtahinaa
    ```
 
 2. **Install dependencies**
