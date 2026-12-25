@@ -1,86 +1,136 @@
-import React from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
-
-import { CgMail } from 'react-icons/cg';
-import { MdOutlineLocalPhone } from 'react-icons/md';
-import { LiaAddressBookSolid } from 'react-icons/lia';
-
+import React from "react";
+import { Link } from "react-router-dom";
+import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { CgMail } from "react-icons/cg";
+import { MdOutlineLocalPhone } from "react-icons/md";
+import { LiaAddressBookSolid } from "react-icons/lia";
 
 const Footer = () => {
   return (
-    <footer className=" bg-footer-img   text-white py-8 ">
-      <div className="w-11/12 mx-auto flex flex-col md:flex-col lg:flex-row justify-between gap-9 px-6 py-20">
-        {/* Left Section - Website Name and Contact Info */}
-        <div className="text-center md:text-left lg:w-2/6 ">
-        <NavLink to="/" className="text-2xl md:text-3xl font-bold flex items-center">
-          <span className="text-[#9B5DE5] font-[Bebas_Neue] tracking-wider">Cine</span>
-          <span className="text-[#00A8E8] font-[Pacifico]">Nest</span>
-        </NavLink>
-          <p className="mt-2 text-sm text-gray-300 text-start ">
-          CineNest is your go-to platform for discovering, exploring, and managing movies. Whether you are looking for the latest blockbusters, classic films, or hidden gems, our portal brings you all the information you need with ease and style.
+    <footer className="bg-[#0B0B10] border-t border-[#9B5DE5]/25 text-white">
+      <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        {/* Brand Info */}
+        <div>
+          <Link to="/" className="inline-flex items-center gap-0.5 mb-3">
+            <span className="text-[#9B5DE5] font-bebas tracking-wider text-3xl">
+              Cine
+            </span>
+            <span className="text-[#00A8E8] font-pacifico text-2xl">Nest</span>
+          </Link>
+          <p className="text-sm text-gray-400 leading-relaxed">
+            CineNest is your go-to movie and TV portal for discovering trending
+            blockbusters, hidden gems, and managing your personal watchlist in
+            one place.
           </p>
-         
         </div>
 
-        {/* Middle Section - Useful Links */}
-        <div className="mt-6 md:mt-0 ">
-          <h3 className="text-lg font-semibold text-[#9B5DE5]">Quick Links</h3>
-          <ul className="mt-4 space-y-2 text-sm text-gray-300">
+        {/* Quick Links */}
+        <div>
+          <h3 className="text-lg font-semibold text-[#9B5DE5] mb-4">
+            Quick Links
+          </h3>
+          <ul className="space-y-2.5 text-sm text-gray-400">
             <li>
-              <Link to="/" className="hover:text-[#00A8E8]">Home</Link>
-            </li>
-            <li>
-              <Link to="/movies" className="hover:text-[#00A8E8]">All Movies</Link>
-            </li>
-            <li>
-              <Link to="/tv-shows" className="hover:text-[#00A8E8]">Tv Shows
+              <Link to="/" className="hover:text-[#00A8E8] transition-colors">
+                Home
               </Link>
             </li>
             <li>
-              <Link to="/privacy-policy" className="hover:text-[#00A8E8]">Privacy Policy</Link>
+              <Link to="/movies" className="hover:text-[#00A8E8] transition-colors">
+                All Movies
+              </Link>
+            </li>
+            <li>
+              <Link to="/tv-shows" className="hover:text-[#00A8E8] transition-colors">
+                TV Shows
+              </Link>
+            </li>
+            <li>
+              <Link to="/add-movie" className="hover:text-[#00A8E8] transition-colors">
+                Add a Movie
+              </Link>
+            </li>
+            <li>
+              <Link to="/favorites" className="hover:text-[#00A8E8] transition-colors">
+                My Favorites
+              </Link>
             </li>
           </ul>
         </div>
-        {/* address */}
-        <div class="footer-contact ">
-        <h3 className="text-lg font-semibold text-[#9B5DE5] mb-4">Contact Us</h3>
-  <div class="contact-item flex items-center gap-2">
-  <MdOutlineLocalPhone className='text-[#9B5DE5] text-2xl' /> <p className='text-gray-300 text-sm'>+123 456 7890 </p>
-  </div>
-  <div class="contact-item flex items-center gap-2">
-  <CgMail className='text-[#9B5DE5] text-2xl' /> <p className='text-gray-300 text-sm'>support@movieportal.com</p>
-  </div>
-  <div class="contact-item flex items-center gap-2">
-  <LiaAddressBookSolid className='text-[#9B5DE5] text-2xl'/><p className='text-gray-300 text-sm'>123 Movie St., Film City, XYZ</p>
-  </div>
-</div>
 
-        {/* Right Section - Social Media Links */}
-        <div className="mt-6 md:mt-0 ">
-          <h3 className="text-lg font-semibold text-[#9B5DE5]">Follow Us</h3>
-          <div className="mt-4 flex space-x-4">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-              <FaFacebook className="text-2xl text-[#00A8E8] hover:text-[#9B5DE5]" />
+        {/* Contact Info */}
+        <div>
+          <h3 className="text-lg font-semibold text-[#9B5DE5] mb-4">
+            Contact Us
+          </h3>
+          <div className="space-y-3 text-sm text-gray-400">
+            <div className="flex items-center gap-3">
+              <MdOutlineLocalPhone className="text-[#00A8E8] text-xl shrink-0" />
+              <span>+123 456 7890</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <CgMail className="text-[#00A8E8] text-xl shrink-0" />
+              <span>support@cinenest.com</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <LiaAddressBookSolid className="text-[#00A8E8] text-xl shrink-0" />
+              <span>123 Movie St., Film City</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Social Links */}
+        <div>
+          <h3 className="text-lg font-semibold text-[#9B5DE5] mb-4">
+            Follow Us
+          </h3>
+          <p className="text-sm text-gray-400 mb-4">
+            Stay updated with new releases and community picks.
+          </p>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#00A8E8] hover:bg-[#9B5DE5] hover:text-white hover:border-[#9B5DE5] transition-all"
+            >
+              <FaFacebook className="text-lg" />
             </a>
-            <a href="https://x.com/afrin_mumtahina" target="_blank" rel="noopener noreferrer">
-              <FaTwitter className="text-2xl text-[#00A8E8] hover:text-[#9B5DE5]" />
+            <a
+              href="https://x.com/afrin_mumtahina"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter"
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#00A8E8] hover:bg-[#9B5DE5] hover:text-white hover:border-[#9B5DE5] transition-all"
+            >
+              <FaTwitter className="text-lg" />
             </a>
-            <a href="" target="_blank" rel="noopener noreferrer">
-              <FaInstagram className="text-2xl text-[#00A8E8] hover:text-[#9B5DE5]" />
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#00A8E8] hover:bg-[#9B5DE5] hover:text-white hover:border-[#9B5DE5] transition-all"
+            >
+              <FaInstagram className="text-lg" />
             </a>
-            <a href="https://www.linkedin.com/in/mumtahina-afrin/" target="_blank" rel="noopener noreferrer">
-              <FaLinkedin className="text-2xl text-[#00A8E8] hover:text-[#9B5DE5]" />
+            <a
+              href="https://www.linkedin.com/in/mumtahina-afrin/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#00A8E8] hover:bg-[#9B5DE5] hover:text-white hover:border-[#9B5DE5] transition-all"
+            >
+              <FaLinkedin className="text-lg" />
             </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Section - Copyright */}
-      <div className="text-center mt-8">
-        <p className="text-sm text-gray-300">
-          &copy; {new Date().getFullYear()} Your Website. All rights reserved.
-        </p>
+      {/* Bottom Copyright Bar */}
+      <div className="border-t border-white/10 py-5 text-center text-sm text-gray-500">
+        &copy; {new Date().getFullYear()} CineNest. All rights reserved.
       </div>
     </footer>
   );
