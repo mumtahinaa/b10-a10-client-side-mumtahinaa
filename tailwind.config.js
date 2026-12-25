@@ -7,31 +7,23 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ["Inter", "sans-serif"],
         bebas: ["Bebas Neue", "sans-serif"],
         pacifico: ["Pacifico", "cursive"],
       },
-      backgroundImage:{
-        'footer-img':"url('/assets/RectLight.svg')"
-      }
+      colors: {
+        brandPurple: "#9B5DE5",
+        brandBlue: "#00A8E8",
+        surface: "#14141A",
+        surfaceCard: "#1E1E26",
+      },
+      backgroundImage: {
+        "footer-img": "url('/assets/RectLight.svg')",
+      },
     },
   },
-  plugins: [
-    require('daisyui'),
-    
-  ],
+  plugins: [require("daisyui")],
   daisyui: {
-    themes: [
-      {
-        light: {
-          
-        },
-      },
-      {
-        dark: {
-         
-        },
-      },
-    ],
+    themes: ["dark"],
   },
-}
-
+};

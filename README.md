@@ -1,7 +1,7 @@
 # CineNest - Your Ultimate Movie Portal
 
 ## Live URL
-Visit the live project: [CineNest](https://movie-portal-7e5dc.web.app/)
+Visit the live project: [CineNest](https://cinenest-portal.netlify.app)
 
 ## Project Overview
 
@@ -62,4 +62,3 @@ CineNest is a fully functional and user-friendly Movie Portal designed to simpli
 - Enhanced user experience with intuitive design and animations
 
 -  Designed & Developed with ❤️ by [Your Name]
-
