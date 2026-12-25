@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { fetchData } from "../Utility/api";
+import MovieCard from "./MovieCard";
 
 const Featured = () => {
   const [movies, setMovies] = useState([]);
@@ -9,65 +10,51 @@ const Featured = () => {
 
   useEffect(() => {
     fetchData("/movies")
-      .then((data) => setMovies(data.slice(0, 6)))
+      .then((data) => setMovies(Array.isArray(data) ? data.slice(0, 6) : []))
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
   }, []);
 
   return (
-    <div className="bg-black py-10 px-6">
-      {/* Title and See More Button */}
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-[#9B5DE5]">Featured Movies</h2>
-        <button
-          onClick={() => navigate("/movies")}
-          className="text-[#00A8E8] font-semibold hover:underline"
-        >
-          See All Movies →
-        </button>
-      </div>
-
-      {/* Movie List - Responsive Grid */}
-      {loading ? (
-        <div className="flex justify-center py-12">
-          <span className="loading loading-spinner loading-md text-[#9B5DE5]"></span>
+    <section className="bg-black py-14 px-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#00A8E8]">
+              Top Picks
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bebas tracking-wide text-[#9B5DE5] mt-1">
+              Featured Movies
+            </h2>
+          </div>
+          <button
+            onClick={() => navigate("/movies")}
+            className="text-sm font-semibold text-[#00A8E8] hover:text-[#9B5DE5] transition-colors"
+          >
+            See All Movies →
+          </button>
         </div>
-      ) : (
-        <div className="flex xl:gap-6 lg:gap-3 md:gap-4  gap-2 overflow-x-auto scrollbar-hide">
-          {movies.map((movie) => (
-            <div
-              key={movie._id}
-              className="relative min-w-[185px] bg-[#1E1E1E] rounded-md shadow-lg transform transition duration-300 hover:scale-105 group"
-            >
-              {/* Movie Poster */}
-              <img
-                src={movie.poster}
-                alt={movie.title}
-                className="w-full h-80 object-cover rounded-lg"
+
+        {/* Movie Cards Grid */}
+        {loading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+            {[...Array(6)].map((_, i) => (
+              <div
+                key={i}
+                className="aspect-[2/3] rounded-xl bg-[#14141A] animate-pulse"
               />
-
-              {/* Movie Info (Hidden Initially, Visible on Hover) */}
-              <div className="absolute inset-0 bg-black bg-opacity-80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center  text-start p-4 rounded-lg">
-                <h3 className="text-[#9B5DE5] text-lg font-bold">
-                  {movie.title}
-                </h3>
-                <p className="text-gray-400 text-sm">{movie.genre}</p>
-                <p className="text-gray-400 text-sm">
-                  🎬 {movie.releaseYear} | ⭐ {movie.rating}
-                </p>
-                <p className="text-gray-400 text-sm">{movie.duration} min</p>
-                <button
-                  onClick={() => navigate(`/movie-details/${movie._id}`)}
-                  className="mt-4 w-full py-2 bg-[#00A8E8] text-black font-bold rounded-lg shadow-md transition hover:bg-[#9B5DE5] hover:text-white"
-                >
-                  See Details
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+            {movies.map((movie) => (
+              <MovieCard key={movie._id} movie={movie} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 
